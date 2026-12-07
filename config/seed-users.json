@@ -8,5 +8,10 @@
     "email": "bruna@usemiz.com",
     "name": "Bruna",
     "hash": "$2b$12$7XKBpb.tP/gNPeXskaX6tOW/bEWdgPIS05APqxoALuw94qTl.AAk2"
+  },
+  {
+    "email": "admin@usemiz.com",
+    "name": "Administração",
+    "hash": "$2b$11$pepKTC6LK3LK0ARyECl8Duw6Wq8cr15t6ixODkJhhrrFJ2tkF3uE."
   }
 ]

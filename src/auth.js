@@ -24,18 +24,26 @@ let secret;
 export function initAuth() {
   secret = loadSecret();
   users = new JsonStore(paths.users, null);
-  if (!users.data) {
-    // Primeira inicialização: importa os usuários iniciais (senhas já em hash).
-    const seed = JSON.parse(fs.readFileSync(paths.seedUsers, "utf8"));
-    users.data = seed.map((u) => ({
-      email: u.email.toLowerCase(),
-      name: u.name || u.email.split("@")[0],
+  if (!users.data) users.data = [];
+  // Importa os usuários iniciais (senhas já em hash) que ainda não existem.
+  // Quem já existe não é alterado: a senha trocada continua valendo.
+  const seed = JSON.parse(fs.readFileSync(paths.seedUsers, "utf8"));
+  const added = [];
+  for (const u of seed) {
+    const email = u.email.toLowerCase();
+    if (users.data.some((x) => x.email === email)) continue;
+    users.data.push({
+      email,
+      name: u.name || email.split("@")[0],
       hash: u.hash,
       mustChangePassword: true,
       passwordVersion: 1,
-    }));
+    });
+    added.push(email);
+  }
+  if (added.length) {
     users.save();
-    console.log(`[auth] ${users.data.length} usuária(s) inicial(is) criada(s).`);
+    console.log(`[auth] usuária(s) criada(s): ${added.join(", ")}`);
   }
 }
 
